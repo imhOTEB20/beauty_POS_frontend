@@ -1,0 +1,607 @@
+/* ========================================
+   PALETA DE COLORES
+   ========================================
+   Color 1 (Primario):    #2C3E50 - Azul Oscuro (Headers, MenuBar)
+   Color 2 (Secundario):  #3498DB - Azul Brillante (Botones principales)
+   Color 3 (Acento):      #E74C3C - Rojo (Botones de alerta, totales)
+   Color 4 (Fondo):       #ECF0F1 - Gris Claro (Fondo general)
+   Color 5 (Texto):       #2C3E50 - Azul Oscuro (Texto principal)
+   
+   Complementarios:
+   - Blanco:              #FFFFFF
+   - Verde Success:       #27AE60
+   - Naranja Warning:     #F39C12
+   ======================================== */
+
+/* ========================================
+   ESTILOS GLOBALES
+   ======================================== */
+
+QWidget {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10pt;
+    color: {{primario}};
+}
+
+QMainWindow {
+    background-color: {{fondo}};
+}
+
+/* ========================================
+   MENU BAR
+   ======================================== */
+
+QMenuBar {
+    background-color: {{primario}};
+    color: {{acento_2}};
+    border-bottom: 2px solid {{complementario_5}};
+    padding: 5px;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    color: {{acento_2}};
+    padding: 8px 15px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: {{primario}};
+}
+
+QMenuBar::item:pressed {
+    background-color: {{complementario_5}};
+}
+
+QMenu {
+    background-color: {{acento_2}};
+    border: 1px solid {{borde}};
+    border-radius: 4px;
+    padding: 5px;
+}
+
+QMenu::item {
+    padding: 8px 30px 8px 20px;
+    border-radius: 3px;
+    color: {{primario}};
+}
+
+QMenu::item:selected {
+    background-color: {{acento}};
+    color: {{acento_2}};
+}
+
+QMenu::separator {
+    height: 1px;
+    background-color: {{borde}};
+    margin: 5px 10px;
+}
+
+/* ========================================
+   FRAMES Y PANELES
+   ======================================== */
+
+QFrame {
+    background-color: {{acento_2}};
+    border: 1px solid {{borde}};
+    border-radius: 8px;
+}
+
+QFrame[frameShape="4"], QFrame[frameShape="5"] {
+    /* StyledPanel y otros frames especiales */
+    background-color: {{acento_2}};
+}
+
+#page_conteiner {
+    padding: 8px;
+    border-radius: 1px;
+}
+
+/* Panel de totales */
+#totales_frame_2 {
+    background-color: {{acento_2}};
+    border: 2px solid {{secundario}};
+}
+
+/* Panel de departamentos */
+#departamento_frame_2 {
+    background-color: {{acento_2}};
+    border: 2px solid {{borde}};
+}
+
+#botones_tabla_frame_2 {
+    padding-right: 5px;
+    padding-left: 5px;
+}
+
+/* Panel de logo */
+#logo_frame_2 {
+    background-color: {{primario}};
+    border: 2px solid {{secundario}};
+}
+
+/* ========================================
+   LABELS
+   ======================================== */
+
+QLabel {
+    color: {{texto}};
+    background-color: transparent;
+    border: none;
+}
+
+#l_total_2 {
+    color: {{complementario_4}};
+    font-weight: bold;
+}
+
+#l_subtotal_result_2,
+#l_des_rec_result_2 {
+    color: {{texto}};
+    font-weight: bold;
+}
+
+#label_3, #label_4 {
+    color: {{complementario_1}};
+    font-weight: bold;
+}
+
+#l_departamento_2 {
+    color: {{secundario}};
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+#l_titulo_comprobante_3,
+#l_titulo_comprobante_4 {
+    color: {{secundario}};
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+
+QPushButton {
+    background-color: {{secundario}};
+    color: {{complementario_1}};
+    border: none;
+    border-radius: 6px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-weight: bold;
+    min-height: 35px;
+}
+
+QPushButton:hover {
+    background-color: {{acento}};
+}
+
+QPushButton:pressed {
+    background-color: {{acento_2}};
+}
+
+QPushButton:disabled {
+    background-color: {{borde}};
+    color: #7F8C8D;
+}
+
+/* Botón COBRAR - Destacado */
+#boton_cobrar_2 {
+    background-color: {{secundario}};
+    font-size: 14pt;
+    min-height: 50px;
+}
+
+#boton_cobrar_2:hover {
+    background-color: {{acento}};
+}
+
+#boton_cobrar_2:pressed {
+    background-color: {{primario}};
+}
+
+/* Botones de acción secundaria */
+#boton_nueva_venta_2,
+#boton_ver_precio_2 {
+    background-color: {{gris}};
+}
+
+#boton_nueva_venta_2:hover,
+#boton_ver_precio_2:hover {
+    background-color: {{gris_oscuro}};
+}
+
+/* Botones de tabla - destructivos */
+#boton_quitar_2 {
+    background-color: {{complementario_4}};
+}
+
+#boton_quitar_2:hover {
+    background-color: {{acento}};
+}
+
+/* Botones de tabla - warning */
+#boton_descuento_2,
+#boton_recargo_2 {
+    background-color: {{primario}};
+}
+
+#boton_descuento_2:hover,
+#boton_recargo_2:hover {
+    background-color: {{secundario}};
+}
+
+/* Botones de tabla - info */
+#boton_cambiar_cantidad_2,
+#boton_cambiar_precio_2,
+#boton_buscar_2 {
+    background-color: {{secundario}};
+}
+
+#boton_cambiar_cantidad_2:hover,
+#boton_cambiar_precio_2:hover,
+#boton_buscar_2:hover {
+    background-color: {{acento}};
+}
+
+/* Botón cambiar cliente */
+#pushButton_2 {
+    background-color: {{primario}};
+}
+
+#pushButton_2:hover {
+    background-color: {{secundario}};
+}
+
+/* ========================================
+   LINE EDIT (Campos de texto)
+   ======================================== */
+
+QLineEdit {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 5px;
+    padding: 5px;
+    color: {{texto}};
+}
+
+QLineEdit:focus {
+    border: 2px solid {{secundario}};
+    background-color: {{complementario_1}};
+}
+
+QLineEdit:disabled {
+    background-color: {{fondo}};
+    color: {{gris}};
+}
+
+/* Campo lector de código - destacado */
+#lector_codigo_2 {
+    border: 2px solid {{secundario}};
+    background-color: {{fondo}};
+    font-size: 11pt;
+    font-weight: bold;
+}
+
+#lector_codigo_2:focus {
+    border: 3px solid {{acento}};
+    background-color: {{complementario_1}};
+}
+
+/* ========================================
+   COMBOBOX
+   ======================================== */
+
+QComboBox {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 5px;
+    padding: 5px;
+    color: {{texto}};
+    min-height: 25px;
+}
+
+QComboBox:hover {
+    border: 2px solid {{secundario}};
+}
+
+QComboBox:focus {
+    border: 2px solid {{secundario}};
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQgNkw4IDEwTDEyIDYiIHN0cm9rZT0iIzJDM0U1MCIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==);
+}
+
+QComboBox QAbstractItemView {
+    background-color: {{complementario_1}};
+    border: 1px solid {{borde}};
+    selection-background-color: {{secundario}};
+    selection-color: {{complementario_1}};
+}
+
+/* ========================================
+   SPINBOX
+   ======================================== */
+
+QSpinBox {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 5px;
+    padding: 5px;
+    color: {{texto}};
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+QSpinBox:focus {
+    border: 2px solid {{secundario}};
+}
+
+QSpinBox::up-button, QSpinBox::down-button {
+    background-color: {{secundario}};
+    border: none;
+    width: 30px;
+    border-radius: 3px;
+}
+
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background-color: {{acento}};
+}
+
+QSpinBox::up-button:pressed, QSpinBox::down-button:pressed {
+    background-color: {{acento_2}};
+}
+
+/*flechas */
+QSpinBox::up-arrow {
+    image: url(:/icons/up.png);   /* tu ícono personalizado */
+    width: 12px;
+    height: 12px;
+}
+
+QSpinBox::down-arrow {
+    image: url(:/icons/down.png); /* tu ícono personalizado */
+    width: 12px;
+    height: 12px;
+}
+
+/* ========================================
+   DATE EDIT
+   ======================================== */
+
+QDateEdit {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 5px;
+    padding: 8px;
+    color: {{texto}};
+    font-size: 8pt;
+    min-width: 80px;
+}
+
+QDateEdit:focus {
+    border: 2px solid {{secundario}};
+}
+
+QDateEdit::drop-down {
+    border: none;
+    padding-right: 10px;
+}
+
+QCalendarWidget {
+    font-size: 16px;       /* aumenta tamaño de fuente */
+    padding: 10px;         /* agrega espacio interno */
+}
+
+QCalendarWidget QToolButton {
+    font-size: 14px;       /* botones de navegación */
+    height: 30px;
+    width: 80px;
+}
+
+QCalendarWidget QSpinBox {
+    font-size: 14px;       /* selector de año */
+    padding: 5px;
+}
+
+
+/* ========================================
+   TEXT EDIT
+   ======================================== */
+
+QTextEdit {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 5px;
+    padding: 5px;
+    color: {{texto}};
+}
+
+QTextEdit:focus {
+    border: 2px solid {{secundario}};
+}
+
+/* ========================================
+   TABLE VIEW
+   ======================================== */
+
+QTableView {
+    background-color: {{complementario_1}};
+    border: 2px solid {{borde}};
+    border-radius: 8px;
+    gridline-color: {{fondo}};
+    selection-background-color: {{secundario}};
+    selection-color: {{complementario_1}};
+}
+
+QTableView::item {
+    padding: 8px;
+    border-bottom: 1px solid {{fondo}};
+}
+
+QTableView::item:selected {
+    background-color: {{secundario}};
+    color: {{complementario_1}};
+}
+
+QTableView::item:hover {
+    background-color: {{gris}};
+}
+
+QTableView::item:alternate {
+    background-color: {{gris_oscuro}};
+}
+
+/* Header de la tabla */
+QHeaderView::section {
+    background-color: {{primario}};
+    color: {{complementario_1}};
+    padding: 10px;
+    border: none;
+    border-right: 1px solid {{texto}};
+    font-weight: bold;
+}
+
+QHeaderView::section:hover {
+    background-color: {{primario}};
+}
+
+/* ========================================
+   SCROLL AREA Y SCROLLBARS
+   ======================================== */
+
+QScrollArea {
+    border: none;
+    background-color: transparent;
+}
+
+QScrollBar:vertical {
+    background-color: {{fondo}};
+    width: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: {{gris}};
+    border-radius: 6px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: {{gris_oscuro}};
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: {{fondo}};
+    height: 12px;
+    border-radius: 6px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: {{gris}};
+    border-radius: 6px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: {{gris_oscuro}};
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* ========================================
+   LCD NUMBER
+   ======================================== */
+
+QLCDNumber {
+    background-color: {{primario}};
+    border: 2px solid {{complementario_4}};
+    border-radius: 5px;
+    color: {{complementario_4}};
+}
+
+#total_result_2 {
+    background-color: {{texto}};
+    border: 3px solid {{complementario_4}};
+}
+
+/* ========================================
+   WIDGET DE DATOS CAJA (FOOTER)
+   ======================================== */
+
+#datos_caja {
+    background-color: {{primario}};
+    border-top: 2px solid {{secundario}};
+}
+
+#datos_caja QLabel {
+    color: {{complementario_1}};
+    font-weight: bold;
+}
+
+#datos_caja QLineEdit {
+    background-color: {{texto}};
+    border: 2px solid {{secundario}};
+    color: {{complementario_1}};
+    font-weight: bold;
+}
+
+#datos_caja QLineEdit:focus {
+    background-color: {{primario}};
+    border: 2px solid {{secundario}};
+}
+
+/* ========================================
+   PÁGINA CAJA CERRADA
+   ======================================== */
+
+#l_caja_cerrada_2 {
+    color: {{complementario_4}};
+    font-weight: bold;
+    font-size: 20pt;
+}
+
+/* ========================================
+   STACKED WIDGET
+   ======================================== */
+
+QStackedWidget {
+    background-color: {{fondo}};
+    border: none;
+}
+
+/* ========================================
+   ANIMACIONES Y TRANSICIONES
+   ======================================== */
+
+QPushButton, QLineEdit, QComboBox, QSpinBox, QDateEdit {
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   TOOLTIPS
+   ======================================== */
+
+QToolTip {
+    background-color: {{primario}};
+    color: {{complementario_1}};
+    border: 1px solid {{secundario}};
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 10pt;
+}
